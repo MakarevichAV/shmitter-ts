@@ -1,8 +1,8 @@
 import {useState} from 'react'
 import './App.css'
-import Navigation from "./components/Navigation.jsx";
-import Body from "./components/Body.jsx";
-import {ShmitterContext} from "./utils/context.js";
+import Navigation from "./components/Navigation.tsx";
+import Body from "./components/Body.tsx";
+import {ShmitterContext} from "./utils/context.ts";
 
 function App() {
     const [user, setUser] = useState({
@@ -10,12 +10,13 @@ function App() {
         name: 'Monster',
     })
 
-    const [stats, setStats] = useState({
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const [stats, _setStats] = useState({
         followers: 42,
         following: 12,
     })
 
-    const changeAvatar = url => {
+    const changeAvatar = (url: string) => {
         setUser({...user, avatar: url || user.avatar})
     }
 
