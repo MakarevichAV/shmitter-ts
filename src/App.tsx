@@ -10,20 +10,31 @@ function App() {
         name: 'Monster',
     })
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [stats, _setStats] = useState({
-        followers: 42,
-        following: 12,
+    const [stats, setStats] = useState({
+        followers: 0,
+        following: 0,
     })
 
     const changeAvatar = (url: string) => {
         setUser({...user, avatar: url || user.avatar})
     }
 
+    const changeName = (name: string) => {
+        setUser({...user,  name: name || user.name})
+    }
+
+    const increaseParam = (param: 'followers' | 'following') => {
+        setStats({...stats,  [param]: stats[param] + 1 })
+    }
+
+    const decreaseParam = (param: 'followers' | 'following') => {
+        setStats({...stats,  [param]: stats[param] - 1 < 0 ? 0 : stats[param] - 1})
+    }
+
     return (
         <div className={'app'}>
             <ShmitterContext value={{
-                user, stats, changeAvatar
+                user, stats, changeAvatar, changeName, increaseParam, decreaseParam
             }}>
                 <Navigation/>
                 <Body/>

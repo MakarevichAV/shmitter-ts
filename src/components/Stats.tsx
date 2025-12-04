@@ -3,7 +3,7 @@ import {useContext} from "react";
 import {ShmitterContext} from "../utils/context.ts";
 
 const Stats = () => {
-    const {user, stats} = useContext(ShmitterContext)!
+    const {user, stats, increaseParam, decreaseParam} = useContext(ShmitterContext)!
 
     return (
         <div className={'user-stats'}>
@@ -12,8 +12,24 @@ const Stats = () => {
                 {user.name}
             </div>
             <div className={'stats'}>
-                <div>Followers: {stats.followers}</div>
-                <div>Following: {stats.following}</div>
+                <div
+                    onClick={() => increaseParam('followers')}
+                    onContextMenu={(e) => {
+                        e.preventDefault()
+                        decreaseParam('followers')
+                    }}
+                >
+                    Followers: {stats.followers}
+                </div>
+                <div
+                    onClick={() => increaseParam('following')}
+                    onContextMenu={(e) => {
+                        e.preventDefault()
+                        decreaseParam('following')
+                    }}
+                >
+                    Following: {stats.following}
+                </div>
             </div>
         </div>
     )
