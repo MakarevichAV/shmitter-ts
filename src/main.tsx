@@ -1,16 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import {StrictMode} from 'react'
+import {createRoot} from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
+import {store} from "./configureStore/store.js"
+import {Provider} from "react-redux"
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+    <StrictMode>
+        <Provider store={store}>
+            <App/>
+        </Provider>
+    </StrictMode>,
 )
-// Домашняя работа
-// перевести все на тайп скрипт
-// при клике правой кнопкой на аватарку промт для изменения имени
-// лкм по followers +1    пкм -1
-// -//- following
-// нельзя выйти в отрицательную область

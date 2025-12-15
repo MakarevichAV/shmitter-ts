@@ -1,34 +1,49 @@
 import Avatar from "./Avatar.tsx";
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.ts";
+import {useSelector} from "react-redux";
+import {useDispatch} from "react-redux";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
+import {decreaseParam, increaseParam} from "../actions/profileActions.js";
+
 
 const Stats = () => {
-    const {user, stats, increaseParam, decreaseParam} = useContext(ShmitterContext)!
-
+    // const {user, stats, increaseParam, decreaseParam} = useContext(ShmitterContext)!
+   
+    const dispatch = useDispatch();
+    // const avatar = useSelector(state => state.avatar);
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    const name = useSelector(state => state.name);
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    const followers = useSelector(state => state.followers);
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    const following = useSelector(state => state.following);
     return (
         <div className={'user-stats'}>
             <div>
                 <Avatar size={''}/>
-                {user.name}
+                {name}
             </div>
             <div className={'stats'}>
                 <div
-                    onClick={() => increaseParam('followers')}
+                    onClick={() => dispatch(increaseParam('followers'))}
                     onContextMenu={(e) => {
                         e.preventDefault()
-                        decreaseParam('followers')
+                        dispatch(decreaseParam('followers'))
                     }}
                 >
-                    Followers: {stats.followers}
+                    Followers: {followers}
                 </div>
                 <div
-                    onClick={() => increaseParam('following')}
+                    onClick={() => dispatch(increaseParam('following'))}
                     onContextMenu={(e) => {
                         e.preventDefault()
-                        decreaseParam('following')
+                        dispatch(decreaseParam('following'))
                     }}
                 >
-                    Following: {stats.following}
+                    Following: {following}
                 </div>
             </div>
         </div>
